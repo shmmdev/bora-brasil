@@ -1,0 +1,103 @@
+# AGENTS.md — project memory
+
+Read this first. It is the handover note between sessions.
+
+**Rule for every agent/session:** update this file before you finish. Append one line to
+*Session log*, fix *Status* and *Next*, and add anything you learned the hard way to *Gotchas*.
+Keep it short — this is a state file, not documentation.
+
+---
+
+## What this is
+
+One-page website for **Bora Brasil Ltd**, a Brazilian street-food take-away at
+186-188 Old Kent Road, London SE1 5TY (company no. 17601904).
+
+- Repo: https://github.com/shmmdev/bora-brasil
+- Local: `G:\projects\takeaway-food`
+- Live: not deployed yet. Domain `borabrasil.co.uk` assumed, unconfirmed.
+- Brief: `plans-by-me/Website Brief Bora Brasil Ltd.md` (gitignored, stays local)
+- Full build plan: `C:\Users\NNS\.opencode\plan\borabrasil-build-plan-v2.md` (outside repo)
+
+## Stack — settled, do not re-litigate
+
+Static HTML + CSS + vanilla JS. **No framework, no build step, no backend, no cookies.**
+Next.js was evaluated and rejected: one page, static content, no auth — it would add a build
+step and ~90KB of JS for nothing. A dashboard/CMS was rejected too: 7 menu rows don't justify
+auth, a database and backups.
+
+Revisit only if: real ordering/cart, multi-location, PT/EN i18n, or the site becomes a
+template resold to other shops.
+
+## Files
+
+```
+index.html          the page
+styles.css          tokens + layout (mobile-first)
+app.js              menu render, open-now, links, dormant consent banner
+data/menu.json      generated from the sheet by CI — do not hand-edit
+data/menu.csv       local seed mirroring the owner's Google Sheet
+data/site.config.json  phone, address, delivery links, legal
+data/hours.json     one source for badge + table + schema
+data/images.json    item id -> { src, alt }
+allergens.html      written allergen guide (required: they take WhatsApp orders)
+privacy.html        "no cookies" — currently true
+scripts/            sync-menu, validate, check, serve (zero deps)
+.github/workflows/  hourly menu sync
+CREDITS.md          Unsplash attribution
+```
+
+## Run / verify
+
+```bash
+node scripts/serve.mjs     # http://localhost:8080  (file:// will NOT work — JSON fetch)
+node scripts/check.mjs     # data + asset validation
+```
+
+`check.mjs` fails on: non-integer prices, unknown category/allergen tag, missing photo file,
+missing alt text, orphan image id. It warns on remaining visible placeholders.
+
+## Status
+
+Done: page, menu, hours logic, allergens, privacy, a11y/contrast, SEO + JSON-LD, sitemap,
+robots, photos + og card, prices, CI menu sync, consent banner (dormant), repo pushed.
+
+Open:
+1. `registeredOffice` — confirm on Companies House (footer currently shows `—`)
+2. Phone / WhatsApp / email — placeholders, so those buttons hide by design
+3. Delivery app links — placeholders, buttons render disabled
+4. `hours.json` `confirmed: false` — badge and table hidden. **Never guess hours.**
+5. Prices are estimates from comparable London takeaways — owner must confirm
+6. `data/menu.csv` is the seed; real source is a Google Sheet + `SHEET_CSV_URL` secret
+7. Guaraná photo shows another brand's can — replace first
+8. Deploy to Netlify (build command: none, publish dir: repo root), then 301 canonical host
+9. Claim/align Google Business Profile — name/address/phone must match the site exactly
+
+## Decisions that will otherwise get undone
+
+- **Hours are hidden until `confirmed: true`.** Wrong opening hours are worse than none.
+- **`[hidden]` needs `display:none!important`** in CSS — `.btn`/`.badge` set `display` and win.
+- **Menu is client-rendered** from `data/menu.json`; footer/menu note is the no-JS fallback.
+- **Delivery buttons stay visible but `aria-disabled`** when links are missing.
+- **No `gf` tag** ever — can't guarantee cross-contamination.
+- **Allergen data is the owner's**; a written guide is required because they take phone/WhatsApp orders.
+- **Consent banner** lives behind `TRACKING_ENABLED = false` in `app.js`. No tracker → no banner.
+  Flip only when a tracker is actually added.
+- **Phone/WhatsApp/email hide themselves** via `data-requires` when the value is a placeholder.
+
+## Gotchas
+
+- Git line-ending warnings are normal (`core.autocrlf=true`).
+- The original GitHub repo was corrupt: pushes died with *"receiving end does not support this
+  repository's hash algorithm"*. Fixed by renaming it to `bora-brasil-old` and creating a fresh
+  repo. **Two junk repos remain** — `bora-brasil-old`, `tmp-push-test` — the token lacks
+  `delete_repo` scope, so delete them by hand.
+- `generate_image` tool fails with *"Invalid credential"* — no image provider configured.
+  That is why photos are Unsplash downloads.
+- Playwright screenshots capture `loading="lazy"` images as blank unless the page is scrolled
+  first. Not a bug.
+- Playwright cannot open `file://` here; always go through the local server.
+
+## Session log
+
+- 2026-12-11 — Built the site, pushed to GitHub. Photos, og card, prices, CI sync added.
