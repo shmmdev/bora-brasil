@@ -25,8 +25,10 @@ From `/opt/sideprojects/bora-brasil`:
 git -C src pull --ff-only && docker compose -f src/deploy/compose.yaml up -d
 ```
 
-That's it. Content is bind-mounted, so `up -d` is usually a no-op — keep it in the
-line so a `compose.yaml` or `nginx.conf` change gets picked up too.
+That's it. Content is bind-mounted, so `up -d` is usually a no-op. **When
+`compose.yaml` or `nginx.conf` changed**, use `up -d --force-recreate` instead —
+`nginx.conf` is a single-file bind mount, and a rewritten file can leave the container
+pointing at the old inode. Static content needs neither: nginx reads from the directory.
 
 There is deliberately **no cron and no auto-deploy**: menu syncs land in git hourly,
 the VPS sees them on the next manual pull.
