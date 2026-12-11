@@ -15,7 +15,7 @@ One-page website for **Bora Brasil Ltd**, a Brazilian street-food take-away at
 
 - Repo: https://github.com/shmmdev/bora-brasil
 - Local: `G:\projects\takeaway-food`
-- Live: not deployed yet. Domain `borabrasil.co.uk` assumed, unconfirmed.
+- Live: https://borabrasil.co.uk (VPS + cloudflared, see `deploy/README.md`).
 - Brief: `plans-by-me/Website Brief Bora Brasil Ltd.md` (gitignored, stays local)
 - Full build plan: `C:\Users\NNS\.opencode\plan\borabrasil-build-plan-v2.md` (outside repo)
 
@@ -71,8 +71,8 @@ Open:
 5. Prices are estimates from comparable London takeaways — owner must confirm
 6. `data/menu.csv` is the seed; real source is a Google Sheet + `SHEET_CSV_URL` secret
 7. Guaraná photo shows another brand's can — replace first
-8. Real domain — the demo runs on `demo-bora-brasil.shamim.dev` (VPS + cloudflared,
-   see `deploy/README.md`); swap the tunnel hostname and drop the `noindex` header
+8. `www.borabrasil.co.uk` — nginx already 301s it to apex; add it as a second tunnel
+   hostname to activate, otherwise www simply doesn't resolve
 9. Claim/align Google Business Profile — name/address/phone must match the site exactly
 
 ## Decisions that will otherwise get undone
@@ -88,8 +88,9 @@ Open:
 - **Phone/WhatsApp/email hide themselves** via `data-requires` when the value is a placeholder.
 - **Deploy is a manual pull, by choice.** No cron, no auto-deploy. Menu syncs land in git
   hourly; the VPS sees them on the next pull. See `deploy/README.md`.
-- **The demo host sends `X-Robots-Tag: noindex`.** Estimate prices must not be indexed.
-  Remove the header when the real domain goes live.
+- **Never add `X-Robots-Tag: noindex`.** It was on the demo host and was removed at
+  go-live. `hours.json` and the estimate prices are still unconfirmed, so don't submit
+  the sitemap to Search Console until both are settled.
 - **`src/` (the clone) is the web root, mounted read-only.** No build or copy step —
   that is what makes the update one command. nginx hides the internals:
   `403` for dotfiles (`.git`, `.env`), `404` for `scripts/`, `deploy/`,
@@ -115,3 +116,5 @@ Open:
 - 2026-12-11 — Built the site, pushed to GitHub. Photos, og card, prices, CI sync added.
 - 2026-12-11 — Demo live on the VPS via cloudflared (`demo-bora-brasil.shamim.dev`).
   `deploy/` added; updates are a manual `git pull` + re-extract on the server.
+- 2026-12-11 — Go-live on `https://borabrasil.co.uk`. Web root is now the clone itself
+  (no `site/` copy), `noindex` removed, www→apex 301 added.

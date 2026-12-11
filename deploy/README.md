@@ -1,6 +1,6 @@
 # Deploy — VPS + Cloudflare Tunnel
 
-Demo: https://demo-bora-brasil.shamim.dev
+Live: https://borabrasil.co.uk
 Server: `vps-66ee41bb`, Ubuntu 26.04, Docker 29 + Compose v5.
 
 Single directory, no build step, no copy step:
@@ -14,7 +14,8 @@ Single directory, no build step, no copy step:
 ```
 
 Nothing listens on the internet. `tunnel` dials out to Cloudflare; `web` publishes
-only on `127.0.0.1:8080` for local `curl`. No firewall rule, no certbot.
+only on `127.0.0.1:8080` for local `curl`. No firewall rule, no certbot — TLS is
+Cloudflare's edge.
 
 ## Update
 
@@ -64,31 +65,34 @@ The distinction matters only cosmetically — neither is indexable.
 Cloudflare Zero Trust → Networks → Tunnels → `bora-preview`.
 
 ```
-demo-bora-brasil.shamim.dev  →  http://web:80
+borabrasil.co.uk      →  http://web:80
+www.borabrasil.co.uk  →  http://web:80   (optional; nginx 301s it to apex)
 ```
 
 `web:80` is the compose service name — cloudflared resolves it on the compose
-network. Not `localhost`, not `127.0.0.1`.
+network. Not `localhost`, not `127.0.0.1`. No host override is set, so nginx receives
+the real `Host` header — that is what makes the `server_name` blocks work.
 
 ## Verify
 
 ```bash
-curl -sI http://127.0.0.1:8080/ | grep -i -E 'HTTP|x-robots'
-curl -s -o /dev/null -w '%{http_code}\n' https://demo-bora-brasil.shamim.dev/.git/config       # 403
-curl -s -o /dev/null -w '%{http_code}\n' https://demo-bora-brasil.shamim.dev/scripts/check.mjs  # 404
-curl -s -o /dev/null -w '%{http_code}\n' https://demo-bora-brasil.shamim.dev/data/menu.json     # 200
+curl -sI https://borabrasil.co.uk/ | grep -i -E 'HTTP|content-type|server'
+curl -s -o /dev/null -w '%{http_code}\n' https://borabrasil.co.uk/.git/config       # 403
+curl -s -o /dev/null -w '%{http_code}\n' https://borabrasil.co.uk/scripts/check.mjs  # 404
+curl -s -o /dev/null -w '%{http_code}\n' https://borabrasil.co.uk/data/menu.json     # 200
+curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' https://www.borabrasil.co.uk/  # 301 apex
 ```
 
 `menu.json` at 200 is the meaningful one: the menu is fetched client-side, so a bad
 path or MIME type shows as an empty menu, not a broken page.
 
-`X-Robots-Tag: noindex` is a demo-host decision — remove it from `deploy/nginx.conf`
-when this moves to the real domain, or the production site will be invisible.
+The site is indexable now — the `X-Robots-Tag: noindex` demo header was removed when
+the real domain went live. Do not re-add it: it would make production invisible.
 
 ## Known gaps
 
-- `sitemap.xml`, `robots.txt` and canonical/`og:url` still name `borabrasil.co.uk`.
-  Harmless on a demo; wrong once the real host is decided.
+- Prices are still estimates and `hours.json` is `confirmed: false`. Both are now
+  publicly indexable — worth resolving before submitting the sitemap to Search Console.
 - `nginx:alpine` floats. Deliberate — nothing to rebuild when content changes. Pin to
   an exact tag the day rollbacks need to be reproducible.
 - The compose volume paths are absolute, so this file is specific to this box. Fine
