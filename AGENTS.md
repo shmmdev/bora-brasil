@@ -90,9 +90,12 @@ Open:
   hourly; the VPS sees them on the next pull. See `deploy/README.md`.
 - **The demo host sends `X-Robots-Tag: noindex`.** Estimate prices must not be indexed.
   Remove the header when the real domain goes live.
-- **`site/` is built by `git archive`, never a bind-mount of the clone** — otherwise
-  `.git/`, `scripts/`, `README.md` and `deploy/` are served publicly. Excluded:
-  `AGENTS.md`, `README.md`, `deploy`, `scripts`.
+- **`src/` (the clone) is the web root, mounted read-only.** No build or copy step —
+  that is what makes the update one command. nginx hides the internals:
+  `403` for dotfiles (`.git`, `.env`), `404` for `scripts/`, `deploy/`,
+  `AGENTS.md`, `README.md`. **Adding a top-level internal dir means adding a deny rule.**
+- **`.env` lives at `src/deploy/.env`** — compose reads it from the compose file's
+  directory. Gitignored, and unreachable over HTTP (dotfile rule).
 
 ## Gotchas
 

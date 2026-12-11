@@ -1,10 +1,13 @@
+name: bora-brasil
+
 services:
   web:
     image: nginx:alpine
     restart: unless-stopped
     volumes:
-      - ./site:/usr/share/nginx/html:ro
-      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      # the clone IS the web root; deploy/nginx.conf hides the repo internals
+      - /opt/sideprojects/bora-brasil/src:/usr/share/nginx/html:ro
+      - /opt/sideprojects/bora-brasil/src/deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
     ports:
       - "127.0.0.1:8080:80"
 
