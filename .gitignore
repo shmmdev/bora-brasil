@@ -5,3 +5,4 @@ Thumbs.db
 .playwright-mcp/
 plans-by-me/
 .tmp/
+deploy/.env

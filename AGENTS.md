@@ -44,6 +44,7 @@ allergens.html      written allergen guide (required: they take WhatsApp orders)
 privacy.html        "no cookies" — currently true
 scripts/            sync-menu, validate, check, serve (zero deps)
 .github/workflows/  hourly menu sync
+deploy/             VPS + Cloudflare tunnel: compose.yaml, nginx.conf, README runbook
 CREDITS.md          Unsplash attribution
 ```
 
@@ -70,7 +71,8 @@ Open:
 5. Prices are estimates from comparable London takeaways — owner must confirm
 6. `data/menu.csv` is the seed; real source is a Google Sheet + `SHEET_CSV_URL` secret
 7. Guaraná photo shows another brand's can — replace first
-8. Deploy to Netlify (build command: none, publish dir: repo root), then 301 canonical host
+8. Real domain — the demo runs on `demo-bora-brasil.shamim.dev` (VPS + cloudflared,
+   see `deploy/README.md`); swap the tunnel hostname and drop the `noindex` header
 9. Claim/align Google Business Profile — name/address/phone must match the site exactly
 
 ## Decisions that will otherwise get undone
@@ -84,6 +86,12 @@ Open:
 - **Consent banner** lives behind `TRACKING_ENABLED = false` in `app.js`. No tracker → no banner.
   Flip only when a tracker is actually added.
 - **Phone/WhatsApp/email hide themselves** via `data-requires` when the value is a placeholder.
+- **Deploy is a manual pull, by choice.** No cron, no auto-deploy. Menu syncs land in git
+  hourly; the VPS sees them on the next pull. See `deploy/README.md`.
+- **The demo host sends `X-Robots-Tag: noindex`.** Estimate prices must not be indexed.
+  Remove the header when the real domain goes live.
+- **`site/` is built by `git archive`, never a bind-mount of the clone** — otherwise
+  `.git/`, `scripts/` and `AGENTS.md` are served publicly.
 
 ## Gotchas
 
@@ -101,3 +109,5 @@ Open:
 ## Session log
 
 - 2026-12-11 — Built the site, pushed to GitHub. Photos, og card, prices, CI sync added.
+- 2026-12-11 — Demo live on the VPS via cloudflared (`demo-bora-brasil.shamim.dev`).
+  `deploy/` added; updates are a manual `git pull` + re-extract on the server.
