@@ -91,7 +91,8 @@ Open:
 - **The demo host sends `X-Robots-Tag: noindex`.** Estimate prices must not be indexed.
   Remove the header when the real domain goes live.
 - **`site/` is built by `git archive`, never a bind-mount of the clone** — otherwise
-  `.git/`, `scripts/` and `AGENTS.md` are served publicly.
+  `.git/`, `scripts/`, `README.md` and `deploy/` are served publicly. Excluded:
+  `AGENTS.md`, `README.md`, `deploy`, `scripts`.
 
 ## Gotchas
 

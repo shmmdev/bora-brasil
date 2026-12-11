@@ -22,7 +22,7 @@ Run from `/opt/sideprojects/bora-brasil`:
 
 ```bash
 git -C src pull --ff-only
-rm -rf site/* && git -C src archive HEAD | tar -x -C site --exclude='AGENTS.md'
+rm -rf site/* && git -C src archive HEAD | tar -x -C site --exclude={AGENTS.md,README.md,deploy,scripts}
 ```
 
 No restart — nginx reads from disk per request. Only `compose.yaml` / `nginx.conf`
@@ -31,9 +31,9 @@ changes need `docker compose up -d`.
 There is deliberately **no cron and no auto-deploy**: menu syncs land in git hourly,
 the VPS sees them on the next manual pull.
 
-`git archive` rather than mounting `src/`, so `.git/`, `scripts/` and the workflow
-never reach the web root. `AGENTS.md` is excluded for the same reason — it holds
-internal notes.
+`git archive` rather than mounting `src/`, so `.git/` and the workflow never reach the
+web root. `AGENTS.md`, `README.md`, `deploy/` and `scripts/` are excluded for the same
+reason — they are internal notes, not content. `CREDITS.md` stays: Unsplash attribution.
 
 ## Rebuild from scratch
 
@@ -42,7 +42,7 @@ sudo mkdir -p /opt/sideprojects/bora-brasil && sudo chown deploy:deploy /opt/sid
 cd /opt/sideprojects/bora-brasil
 git clone git@github.com:shmmdev/bora-brasil.git src
 cp src/deploy/compose.yaml src/deploy/nginx.conf .
-mkdir -p site && git -C src archive HEAD | tar -x -C site --exclude='AGENTS.md'
+mkdir -p site && git -C src archive HEAD | tar -x -C site --exclude={AGENTS.md,README.md,deploy,scripts}
 cp src/deploy/.env.example .env      # then paste TUNNEL_TOKEN
 chmod 600 .env
 docker compose up -d
@@ -69,6 +69,7 @@ network. Not `localhost`, not `127.0.0.1`.
 curl -sI http://127.0.0.1:8080/ | grep -i -E 'HTTP|x-robots'
 curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080/.git/config       # 403
 curl -s -o /dev/null -w '%{http_code}\n' https://demo-bora-brasil.shamim.dev/AGENTS.md   # 404
+curl -s -o /dev/null -w '%{http_code}\n' https://demo-bora-brasil.shamim.dev/deploy/README.md   # 404
 curl -s -o /dev/null -w '%{http_code}\n' https://demo-bora-brasil.shamim.dev/data/menu.json   # 200
 ```
 
