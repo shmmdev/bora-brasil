@@ -42,6 +42,18 @@ No login, no deploy button. The menu lives in a Google Sheet.
 
 The sync fails loudly and writes nothing if a row is broken (`scripts/validate.mjs`).
 
+## Photos
+
+`data/images.json` maps a menu item id to `{ src, alt }`. Add a photo without touching code:
+
+1. Drop the file in `assets/img/` (square, 600×600, JPEG/WebP, under ~80KB).
+2. Add an entry to `data/images.json`.
+3. `node scripts/check.mjs` verifies the file exists, the alt text is present and the id matches a menu item.
+
+Hero and About photos are plain `<img>` tags in `index.html`.
+
+Current photos are Unsplash stock — see `CREDITS.md`. Replace them with the owner's own food before launch.
+
 ## Before launch — placeholders to replace
 
 | Where | Placeholder | Note |
@@ -53,9 +65,9 @@ The sync fails loudly and writes nothing if a row is broken (`scripts/validate.m
 | `data/site.config.json` | `links.uberEats` / `deliveroo` / `justEat` | Buttons render disabled until set. |
 | `data/site.config.json` | `vatNumber` | If registered. If not, remove the VAT line from the footer. |
 | `data/hours.json` | `confirmed: true` | **Never guessed.** Until true, the hours table and "Open now" badge stay hidden, by design. |
-| `data/menu.json` | `price_pence: null` | Edit prices in the sheet, not here. |
+| `data/menu.json` | `price_pence` | Prices in `menu.csv` are estimates from comparable London takeaways — the owner must confirm. Edit in the sheet, not here. |
 | `index.html` | canonical / `og:url` | Update if the domain isn't `borabrasil.co.uk`. |
-| `index.html` | `og:image` | Add `assets/og.png` (1200×630) when a photo exists. |
+| `assets/img/*.jpg` | stock photos | Replace with photos of the actual food. The guaraná photo shows another brand's can. |
 
 Allergen data is the owner's responsibility — do not fill it in from intuition.
 

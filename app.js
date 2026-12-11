@@ -18,6 +18,7 @@
   const cfg = {};
   let hours = { confirmed: false, schedule: {} };
   let menu = { categories: [], items: [] };
+  let images = { items: {} };
 
   /* ---------- config hydration ---------- */
 
@@ -157,14 +158,19 @@
 
   function itemHTML(it) {
     const p = price(it.price_pence);
+    const pic = images.items?.[it.id];
     const tags = (it.tags || [])
       .map((t) => `<li class="tag">${esc(t)}</li>`)
       .join('');
     const soldOut = it.sold_out
       ? '<li class="tag tag-soldout">Sold out</li>'
       : '';
+    const img = pic
+      ? `<img class="item-img" src="${esc(pic.src)}" alt="${esc(pic.alt)}" width="84" height="84" loading="lazy" decoding="async">`
+      : '';
     return `
       <article class="item${it.sold_out ? ' sold-out' : ''}">
+        ${img}
         <div class="item-body">
           <p class="item-name">${esc(it.name)}</p>
           ${it.description ? `<p class="item-desc">${esc(it.description)}</p>` : ''}
@@ -363,14 +369,16 @@
   }
 
   async function boot() {
-    const [c, h, m] = await Promise.all([
+    const [c, h, m, im] = await Promise.all([
       loadJSON('data/site.config.json', {}),
       loadJSON('data/hours.json', { confirmed: false, schedule: {} }),
       loadJSON('data/menu.json', { categories: [], items: [] }),
+      loadJSON('data/images.json', { items: {} }),
     ]);
     Object.assign(cfg, c);
     hours = h;
     menu = m;
+    images = im;
 
     hydrateConfig();
     renderMenu();

@@ -1,8 +1,8 @@
 id,name,description,price,tags,allergens,sold_out,category,sort
-coxinha,Coxinha,"Chicken croquette, crisp crumb, soft inside.",,,"cereals_containing_gluten|milk|eggs",false,savoury,10
-pastel,Pastel,"Thin, blistered pastry fried to order. Ask for today's fillings.",,,"cereals_containing_gluten|milk",false,savoury,20
-pao-de-queijo,Pão de queijo,"Warm cheese bread rolls, chewy in the middle.",,v,"milk|eggs",false,savoury,30
-bolinho-de-bacalhau,Bolinho de bacalhau,"Salt cod fritters, golden and savoury.",,,"fish|cereals_containing_gluten|eggs",false,savoury,40
-guarana,Guaraná,"Brazilian soft drink, served cold.",,vg,,false,drinks,10
-suco-de-maracuja,Suco de maracujá,"Passion fruit juice.",,vg,,false,drinks,20
-brigadeiro,Brigadeiro,"Chocolate fudge ball with sprinkles.",,v,"milk|soya",false,desserts,10
+coxinha,Coxinha,"Chicken croquette, crisp crumb, soft inside.",3.80,,"cereals_containing_gluten|milk|eggs",false,savoury,10
+pastel,Pastel,"Thin, blistered pastry fried to order. Ask for today's fillings.",4.00,,"cereals_containing_gluten|milk",false,savoury,20
+pao-de-queijo,Pão de queijo,"Warm cheese bread rolls, chewy in the middle.",3.20,v,"milk|eggs",false,savoury,30
+bolinho-de-bacalhau,Bolinho de bacalhau,"Salt cod fritters, golden and savoury.",4.50,,"fish|cereals_containing_gluten|eggs",false,savoury,40
+guarana,Guaraná,"Brazilian soft drink, served cold.",2.20,vg,,false,drinks,10
+suco-de-maracuja,Suco de maracujá,"Passion fruit juice.",3.50,vg,,false,drinks,20
+brigadeiro,Brigadeiro,"Chocolate fudge ball with sprinkles.",1.80,v,"milk|soya",false,desserts,10

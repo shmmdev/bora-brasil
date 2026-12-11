@@ -1,0 +1,33 @@
+{
+  "_note": "Photography: Unsplash (free licence, commercial use, no attribution required). See CREDITS.md. Replace with photos of the actual food before launch.",
+  "items": {
+    "coxinha": {
+      "src": "assets/img/coxinha.jpg",
+      "alt": "Golden fried coxinha croquette on a plate"
+    },
+    "pastel": {
+      "src": "assets/img/pastel.jpg",
+      "alt": "Three fried Brazilian pastéis with the fillings showing"
+    },
+    "pao-de-queijo": {
+      "src": "assets/img/pao-de-queijo.jpg",
+      "alt": "A bowl of warm pão de queijo cheese bread rolls"
+    },
+    "bolinho-de-bacalhau": {
+      "src": "assets/img/bolinho.jpg",
+      "alt": "Salt cod fritters in a frying basket"
+    },
+    "guarana": {
+      "src": "assets/img/guarana.jpg",
+      "alt": "Chilled can of Brazilian soda on a wooden surface"
+    },
+    "suco-de-maracuja": {
+      "src": "assets/img/suco.jpg",
+      "alt": "Passion fruit juice being poured into a glass"
+    },
+    "brigadeiro": {
+      "src": "assets/img/brigadeiro.jpg",
+      "alt": "Chocolate brigadeiros with sprinkles and coconut"
+    }
+  }
+}

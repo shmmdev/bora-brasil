@@ -9,6 +9,7 @@ const read = async (p) => JSON.parse(await readFile(p, 'utf8'));
 const menu = await read('data/menu.json');
 const hours = await read('data/hours.json');
 const cfg = await read('data/site.config.json');
+const images = await read('data/images.json').catch(() => ({ items: {} }));
 const html = await readFile('index.html', 'utf8');
 const configText = JSON.stringify(cfg);
 
@@ -16,6 +17,14 @@ const errors = [...validateMenu(menu), ...validateHours(hours)];
 
 if (!cfg.name) errors.push('site.config: name missing');
 if (!cfg.address?.postcode) errors.push('site.config: address.postcode missing');
+
+// Every mapped photo must exist and have alt text.
+const { existsSync } = await import('node:fs');
+for (const [id, pic] of Object.entries(images.items || {})) {
+  if (!existsSync(pic.src)) errors.push(`images.${id}: missing file ${pic.src}`);
+  if (!pic.alt) errors.push(`images.${id}: missing alt text`);
+  if (!menu.items.some((it) => it.id === id)) errors.push(`images.${id}: no matching menu item`);
+}
 
 // Visible placeholders must be gone before launch. Warn only, so the site can ship early.
 const shown = html.replace(/<script[\s\S]*?<\/script>/g, '');

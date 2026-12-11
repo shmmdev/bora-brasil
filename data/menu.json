@@ -19,7 +19,7 @@
       "id": "coxinha",
       "name": "Coxinha",
       "description": "Chicken croquette, crisp crumb, soft inside.",
-      "price_pence": null,
+      "price_pence": 380,
       "category": "savoury",
       "tags": [],
       "allergens": [
@@ -34,7 +34,7 @@
       "id": "pastel",
       "name": "Pastel",
       "description": "Thin, blistered pastry fried to order. Ask for today's fillings.",
-      "price_pence": null,
+      "price_pence": 400,
       "category": "savoury",
       "tags": [],
       "allergens": [
@@ -48,7 +48,7 @@
       "id": "pao-de-queijo",
       "name": "Pão de queijo",
       "description": "Warm cheese bread rolls, chewy in the middle.",
-      "price_pence": null,
+      "price_pence": 320,
       "category": "savoury",
       "tags": [
         "v"
@@ -64,7 +64,7 @@
       "id": "bolinho-de-bacalhau",
       "name": "Bolinho de bacalhau",
       "description": "Salt cod fritters, golden and savoury.",
-      "price_pence": null,
+      "price_pence": 450,
       "category": "savoury",
       "tags": [],
       "allergens": [
@@ -79,7 +79,7 @@
       "id": "guarana",
       "name": "Guaraná",
       "description": "Brazilian soft drink, served cold.",
-      "price_pence": null,
+      "price_pence": 220,
       "category": "drinks",
       "tags": [
         "vg"
@@ -92,7 +92,7 @@
       "id": "suco-de-maracuja",
       "name": "Suco de maracujá",
       "description": "Passion fruit juice.",
-      "price_pence": null,
+      "price_pence": 350,
       "category": "drinks",
       "tags": [
         "vg"
@@ -105,7 +105,7 @@
       "id": "brigadeiro",
       "name": "Brigadeiro",
       "description": "Chocolate fudge ball with sprinkles.",
-      "price_pence": null,
+      "price_pence": 180,
       "category": "desserts",
       "tags": [
         "v"
