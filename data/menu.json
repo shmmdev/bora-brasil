@@ -1,0 +1,121 @@
+{
+  "updated": "2026-12-11",
+  "categories": [
+    {
+      "id": "savoury",
+      "name": "Savoury snacks"
+    },
+    {
+      "id": "drinks",
+      "name": "Drinks"
+    },
+    {
+      "id": "desserts",
+      "name": "Desserts"
+    }
+  ],
+  "items": [
+    {
+      "id": "coxinha",
+      "name": "Coxinha",
+      "description": "Chicken croquette, crisp crumb, soft inside.",
+      "price_pence": null,
+      "category": "savoury",
+      "tags": [],
+      "allergens": [
+        "cereals_containing_gluten",
+        "milk",
+        "eggs"
+      ],
+      "sold_out": false,
+      "sort": 10
+    },
+    {
+      "id": "pastel",
+      "name": "Pastel",
+      "description": "Thin, blistered pastry fried to order. Ask for today's fillings.",
+      "price_pence": null,
+      "category": "savoury",
+      "tags": [],
+      "allergens": [
+        "cereals_containing_gluten",
+        "milk"
+      ],
+      "sold_out": false,
+      "sort": 20
+    },
+    {
+      "id": "pao-de-queijo",
+      "name": "Pão de queijo",
+      "description": "Warm cheese bread rolls, chewy in the middle.",
+      "price_pence": null,
+      "category": "savoury",
+      "tags": [
+        "v"
+      ],
+      "allergens": [
+        "milk",
+        "eggs"
+      ],
+      "sold_out": false,
+      "sort": 30
+    },
+    {
+      "id": "bolinho-de-bacalhau",
+      "name": "Bolinho de bacalhau",
+      "description": "Salt cod fritters, golden and savoury.",
+      "price_pence": null,
+      "category": "savoury",
+      "tags": [],
+      "allergens": [
+        "fish",
+        "cereals_containing_gluten",
+        "eggs"
+      ],
+      "sold_out": false,
+      "sort": 40
+    },
+    {
+      "id": "guarana",
+      "name": "Guaraná",
+      "description": "Brazilian soft drink, served cold.",
+      "price_pence": null,
+      "category": "drinks",
+      "tags": [
+        "vg"
+      ],
+      "allergens": [],
+      "sold_out": false,
+      "sort": 10
+    },
+    {
+      "id": "suco-de-maracuja",
+      "name": "Suco de maracujá",
+      "description": "Passion fruit juice.",
+      "price_pence": null,
+      "category": "drinks",
+      "tags": [
+        "vg"
+      ],
+      "allergens": [],
+      "sold_out": false,
+      "sort": 20
+    },
+    {
+      "id": "brigadeiro",
+      "name": "Brigadeiro",
+      "description": "Chocolate fudge ball with sprinkles.",
+      "price_pence": null,
+      "category": "desserts",
+      "tags": [
+        "v"
+      ],
+      "allergens": [
+        "milk",
+        "soya"
+      ],
+      "sold_out": false,
+      "sort": 10
+    }
+  ]
+}

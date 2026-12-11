@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allergen Guide | Bora Brasil</title>
+<meta name="description" content="Allergen information for the Bora Brasil menu on Old Kent Road, London SE1.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2314532d'/><text x='50' y='73' font-size='64' font-weight='800' font-family='sans-serif' text-anchor='middle' fill='%23f5b301'>B</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="index.html">Bora <span class="wordmark-accent">Brasil</span></a>
+    <a class="btn btn-primary btn-sm" href="index.html#menu" style="margin-left:auto">Back to menu</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section">
+    <div class="wrap narrow">
+      <h1>Allergen Guide</h1>
+      <p>Every item is made in a small kitchen where the 14 regulated allergens are handled. If you have an allergy, tell us before ordering — we will tell you exactly what is in the dish and how it is prepared.</p>
+
+      <p class="note">This guide lists what a dish <em>contains</em>. It is not a guarantee against cross-contamination. Fryer oil is shared.</p>
+
+      <h2 style="margin-top:2.5rem">The 14 regulated allergens</h2>
+      <ul>
+        <li>Celery</li>
+        <li>Cereals containing gluten (wheat, rye, barley, oats)</li>
+        <li>Crustaceans</li>
+        <li>Eggs</li>
+        <li>Fish</li>
+        <li>Lupin</li>
+        <li>Milk</li>
+        <li>Molluscs</li>
+        <li>Mustard</li>
+        <li>Nuts</li>
+        <li>Peanuts</li>
+        <li>Sesame</li>
+        <li>Soya</li>
+        <li>Sulphur dioxide / sulphites</li>
+      </ul>
+
+      <h2 style="margin-top:2.5rem">Our menu</h2>
+      <div id="allergen-list">
+        <p class="muted">Loading…</p>
+      </div>
+
+      <h2 style="margin-top:2.5rem">Ordering by phone or WhatsApp</h2>
+      <p>For distance orders we will confirm the allergen information for everything in your order in writing before you pay.</p>
+
+      <p style="margin-top:2rem"><a href="index.html#menu">← Back to the menu</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="muted small">© <span id="year"></span> <span data-cfg="legalName"></span> · <a href="privacy.html">Privacy &amp; cookies</a></p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+<script>
+  // Kept separate from app.js: only this page needs the allergen table.
+  window.addEventListener('load', async () => {
+    const box = document.getElementById('allergen-list');
+    try {
+      const menu = await (await fetch('data/menu.json')).json();
+      const label = (a) => a.replace(/_/g, ' ').replace(/\bgluten\b/, 'gluten');
+      box.innerHTML = menu.items.map((it) =>
+        `<p><strong>${it.name}</strong><br><span class="muted">${
+          it.allergens && it.allergens.length
+            ? 'Contains: ' + it.allergens.map(label).join(', ')
+            : 'No declared allergens in the recipe — ask about shared equipment.'
+        }</span></p>`
+      ).join('');
+    } catch {
+      box.innerHTML = '<p class="muted">Could not load the list. Ask staff in store — they can tell you for every dish.</p>';
+    }
+  });
+</script>
+</body>
+</html>

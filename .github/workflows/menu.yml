@@ -1,0 +1,39 @@
+name: Sync menu
+
+on:
+  schedule:
+    - cron: "0 * * * *"   # hourly
+  workflow_dispatch:        # "Run workflow" for an urgent price change
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Pull sheet and rebuild menu.json
+        env:
+          SHEET_CSV_URL: ${{ secrets.SHEET_CSV_URL }}
+        run: node scripts/sync-menu.mjs
+
+      - name: Validate data
+        run: node scripts/check.mjs
+
+      - name: Commit if the menu changed
+        run: |
+          if [[ -n "$(git status --porcelain data/menu.json)" ]]; then
+            git config user.name  "menu-bot"
+            git config user.email "menu-bot@users.noreply.github.com"
+            git add data/menu.json
+            git commit -m "chore: sync menu from sheet"
+            git push
+          else
+            echo "No menu changes."
+          fi

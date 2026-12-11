@@ -1,0 +1,29 @@
+{
+  "name": "Bora Brasil",
+  "legalName": "BORA BRASIL LTD",
+  "companyNumber": "17601904",
+  "registeredOffice": "[REGISTERED OFFICE — confirm on Companies House]",
+  "vatNumber": null,
+  "address": {
+    "line1": "186-188 Old Kent Road",
+    "city": "London",
+    "postcode": "SE1 5TY",
+    "country": "GB"
+  },
+  "phoneDisplay": "[PHONE]",
+  "phoneE164": null,
+  "whatsappNumber": null,
+  "whatsappMessage": "Hi Bora Brasil! I'd like to order:",
+  "email": null,
+  "links": {
+    "uberEats": null,
+    "deliveroo": null,
+    "justEat": null,
+    "instagram": null,
+    "googleMaps": "https://www.google.com/maps/search/?api=1&query=186-188+Old+Kent+Road+London+SE1+5TY"
+  },
+  "hygieneRating": {
+    "value": null,
+    "fsaUrl": "https://ratings.food.gov.uk/search?q=186-188%20Old%20Kent%20Road%20London"
+  }
+}
